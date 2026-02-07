@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>???</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #c77dff, #9d4edd, #ff4d6d);
+      overflow: hidden;
+    }
+
+    /* daisy background overlay */
+    body::before {
+      content: "🌼 🌸 🌼 🌸 🌼 🌸";
+      position: absolute;
+      inset: 0;
+      font-size: 80px;
+      opacity: 0.15;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-content: space-around;
+      pointer-events: none;
+    }
+
+    .hidden { display: none; }
+
+    /* floating hearts & flowers */
+    .floaty {
+      position: absolute;
+      font-size: 26px;
+      animation: float 7s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+      to { transform: translateY(-10vh); }
+    }
+
+    /* ERROR PAGE */
+    #errorPage {
+      text-align: center;
+      color: white;
+    }
+
+    #okBtn {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: white;
+      color: #7b2cbf;
+    }
+
+    /* VALENTINE PAGE */
+    #valentinePage {
+      text-align: center;
+      color: white;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #valentinePage h1 {
+      font-size: 3rem;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.3s;
+    }
+
+    #yesBtn {
+      background: linear-gradient(45deg, #ff4d6d, #ffb3ff);
+      color: #5a189a;
+      left: 38%;
+      top: 60%;
+    }
+
+    #noBtn {
+      background: #ffd6ff;
+      color: #5a189a;
+      left: 55%;
+      top: 60%;
+    }
+
+    .dogs {
+      position: absolute;
+      bottom: 10px;
+      width: 120px;
+    }
+
+    .dog-left { left: 20px; }
+    .dog-right { right: 20px; }
+
+    /* THANK YOU PAGE */
+    #thankYouPage {
+      text-align: center;
+      color: white;
+    }
+
+    #thankYouPage h1 {
+      font-size: 4rem;
+      animation: pop 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ERROR PAGE -->
+  <div id="errorPage" style="max-width:600px;background:#fff;color:#333;border-radius:12px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,.3)">
+    <img src="https://www.google.com/chrome/static/images/branding/chrome-logo.svg" width="64" />
+    <h1 style="font-size:1.5rem;margin:20px 0">This site can’t be reached</h1>
+    <p style="color:#666">The webpage at <b>valentine.lex</b> might be temporarily down.</p>
+    <button id="okBtn">Reload</button>
+  </div>
+
+  <!-- VALENTINE PAGE -->
+  <div id="valentinePage" class="hidden">
+    <h1>Hi Lexxx 💜</h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yesBtn" class="btn">YES 💖</button>
+    <button id="noBtn" class="btn">NO 🙃</button>
+
+    <img class="dogs dog-left" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" />
+    <img class="dogs dog-right" src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" />
+  </div>
+
+  <!-- THANK YOU PAGE -->
+  <div id="thankYouPage" class="hidden">
+    <h1>THANK YOU LEXXX 💜💜💜</h1>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2R5cWZtMHRmbXB2c2M1bGZ0c2R3b3Z0ZThqM3JwY2h1Z2l1ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif" width="200" />
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="200" />
+  </div>
+
+  <script>
+    const okBtn = document.getElementById('okBtn');
+    const errorPage = document.getElementById('errorPage');
+    const valentinePage = document.getElementById('valentinePage');
+    const thankYouPage = document.getElementById('thankYouPage');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    let okClicks = 0;
+    let yesScale = 1;
+
+    okBtn.addEventListener('click', () => {
+      okClicks++;
+      if (okClicks === 3) {
+        errorPage.classList.add('hidden');
+        valentinePage.classList.remove('hidden');
+      }
+    });
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      valentinePage.classList.add('hidden');
+      thankYouPage.classList.remove('hidden');
+    });
+
+    // floating hearts generator
+    setInterval(() => {
+      const floaty = document.createElement('div');
+      floaty.className = 'floaty';
+      floaty.innerText = ['💜','❤️','💖','💗','🌸','🌹','🌺','🌷'][Math.floor(Math.random()*8)];
+      floaty.style.left = Math.random() * 100 + 'vw';
+      floaty.style.fontSize = (20 + Math.random()*20) + 'px';
+      document.body.appendChild(floaty);
+      setTimeout(() => floaty.remove(), 7000);
+    }, 450);
+  </script>
+
+</body>
+</html>
