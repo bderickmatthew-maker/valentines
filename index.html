@@ -130,6 +130,7 @@
       to { transform: scale(1.15); }
     }
   </style>
+  <audio id="bgMusic" src="https://raw.githubusercontent.com/YOUR_USERNAME/valentine/main/mylady.mp3" loop></audio>
 </head>
 <body>
 
@@ -175,6 +176,7 @@
       if (okClicks === 3) {
         errorPage.classList.add('hidden');
         valentinePage.classList.remove('hidden');
+        document.getElementById('bgMusic').play();
       }
     });
 
@@ -210,3 +212,4 @@
 
 </body>
 </html>
+
